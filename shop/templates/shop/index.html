@@ -1,26 +1,53 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}" />
     <title>Товары</title>
 </head>
 <body>
-    <div>
-        <h3>Список</h3>
-        <table>
-            <tr>
-                <td><p>Наименование</p></td>
-                <td><p>Цена</p></td>
-                <td></td>
-            </tr>
-            {% for p in products %}
-                <tr>
-                    <td><p>{{ p.name }}</p></td>
-                    <td><p>{{ p.price }}</p></td>
-                    <td><p><a href="/buy/{{ p.id }}">Купить</a></p></td>
-                </tr>
-            {% endfor %}
-        </table>
+    <nav class="navbar">
+        <a class="brand" href="/">Магазин канцтоваров</a>
+
+        <div class="user-box">
+            {% if user.is_authenticated %}
+                Вы вошли как: {{ user.username }}
+                <span class="divider">|</span>
+                <a class="link-btn" href="{% url 'logout' %}">Выйти</a>
+            {% else %}
+                <a class="link-btn" href="{% url 'login' %}">Войти</a>
+                <span class="divider">|</span>
+                <a class="link-btn" href="{% url 'register' %}">Регистрация</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+            <h3>Список</h3>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Наименование</th>
+                            <th>Цена</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for p in products %}
+                            <tr>
+                                <td><p>{{ p.name }}</p></td>
+                                <td><p>{{ p.price }} руб.</p></td>
+                                <td><p><a class="btn" href="{% url 'buy' p.id %}">Купить</a></p></td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
     </div>
 </body>
 </html>

@@ -1,57 +1,70 @@
+{% load static %}
 <!DOCTYPE html>
 <html>
 <head>
     <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}" />
     <title>Покупка</title>
 </head>
 <body>
-    <div>
-        <h3>Покупка</h3>
+    <nav class="navbar">
+        <a class="brand" href="/">Магазин канцтоваров</a>
 
-        <form method="post">
-            {% csrf_token %}
+        <div class="user-box">
+            <a href="/">На главную</a>
+        </div>
+    </nav>
 
-            <input type="hidden"
-                   value="{{ view.kwargs.product_id }}"
-                   name="product" />
+    <div class="container">
+        <div class="card">
+            <h3>Покупка</h3>
 
-            <table>
-                <tr>
-                    <td><p>Введите свое имя:</p></td>
-                    <td>
-                        <input type="text"
-                               name="person"
-                               required />
-                    </td>
-                </tr>
+            <form method="post">
+                {% csrf_token %}
 
-                <tr>
-                    <td><p>Введите адрес доставки:</p></td>
-                    <td>
-                        <input type="text"
-                               name="address"
-                               required />
-                    </td>
-                </tr>
+                <input type="hidden"
+                       value="{{ view.kwargs.product_id }}"
+                       name="product" />
 
-                <tr>
-                    <td><p>Введите дату рождения:</p></td>
-                    <td>
-                        <input type="date"
-                               name="birth_date"
-                               required />
-                    </td>
-                </tr>
+                <table>
+                    <tr>
+                        <th scope="row"><p>Введите свое имя:</p></th>
+                        <td>
+                            <input type="text"
+                                   name="person"
+                                   value="{{ form.person.value }}"
+                                   required />
+                        </td>
+                    </tr>
 
-                <tr>
-                    <td>
-                        <input type="submit"
-                               value="Отправить" />
-                    </td>
-                    <td></td>
-                </tr>
-            </table>
-        </form>
+                    <tr>
+                        <th scope="row"><p>Введите адрес доставки:</p></th>
+                        <td>
+                            <input type="text"
+                                   name="address"
+                                   required />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row"><p>Введите дату рождения:</p></th>
+                        <td>
+                            <input type="date"
+                                   name="birth_date"
+                                   required />
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td></td>
+                        <td class="form-actions">
+                            <input type="submit"
+                                   value="Отправить" />
+                        </td>
+                    </tr>
+                </table>
+            </form>
+        </div>
     </div>
 </body>
 </html>

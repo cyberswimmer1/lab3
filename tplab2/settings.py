@@ -110,6 +110,13 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 
+# Authentication
+# https://docs.djangoproject.com/en/3.2/topics/auth/
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'index'
+LOGOUT_REDIRECT_URL = 'index'
+
 # Internationalization
 # https://docs.djangoproject.com/en/3.2/topics/i18n/
 

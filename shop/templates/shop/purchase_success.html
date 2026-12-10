@@ -1,0 +1,38 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="stylesheet" href="{% static 'shop/style.css' %}" />
+    <title>Покупка оформлена</title>
+</head>
+<body>
+    <nav class="navbar">
+        <a class="brand" href="/">Магазин канцтоваров</a>
+
+        <div class="user-box">
+            <a href="/">На главную</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="card success-page">
+            <div class="success-icon">&#10003;</div>
+
+            <h3>Покупка оформлена</h3>
+
+            <p>Спасибо за покупку, {{ person }}!</p>
+
+            {% if discounted %}
+                <p><span class="discount-note">Вам предоставлена скидка 10%.</span></p>
+            {% endif %}
+
+            <p class="success-price">Цена товара: {{ price }} руб.</p>
+
+            <p class="form-actions">
+                <a class="btn" href="/">Вернуться к товарам</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
